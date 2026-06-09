@@ -129,8 +129,9 @@ def is_admin(ctx):
 async def on_ready():
     logger.info(f"✅ {bot.user} متصل الآن!")
     print(f"{bot.user} متصل الآن!")
-    # إخفاء البوت (ظهور أوفلاين)
-    await bot.change_presence(status=discord.Status.offline)
+    # البوت أون لاين مع نشاط جميل
+    activity = discord.Activity(type=discord.ActivityType.watching, name="𝐌.𝐒 ．𝐒𝐲𝐬𝐭𝐞𝐦 ✨")
+    await bot.change_presence(status=discord.Status.online, activity=activity)
 
 @bot.event
 async def on_command_error(ctx, error):
@@ -154,7 +155,7 @@ async def help_command(ctx):
         embed = discord.Embed(title="𝐌.𝐒 ．𝐒𝐲𝐬𝐭𝐞𝐦 - الأوامر", color=0x00ff00)
         embed.add_field(name="!عرض [اسم] [السعر] [الوصف]", value="إضافة منتج (للمشرفين)", inline=False)
         embed.add_field(name="!المنتجات", value="عرض المنتجات", inline=False)
-        embed.add_field(name="!برودكسات [الر��الة]", value="إعلان (للمشرفين)", inline=False)
+        embed.add_field(name="!برودكسات [الرسالة]", value="إعلان (للمشرفين)", inline=False)
         embed.add_field(name="!فاتورة [المستخدم] [المبلغ] [السبب]", value="فاتورة جديدة (للمشرفين)", inline=False)
         embed.add_field(name="!دفع [رقم]", value="تحديد فاتورة مدفوعة", inline=False)
         embed.add_field(name="!الفاتورة [رقم]", value="عرض فاتورة", inline=False)
